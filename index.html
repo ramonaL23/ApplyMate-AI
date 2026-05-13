@@ -1,0 +1,2675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ApplyMate AI | Graduate Application Workspace</title>
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --surface-soft: #eef4ff;
+      --primary: #3157ff;
+      --primary-dark: #2138a8;
+      --accent: #6e45ff;
+      --text: #172033;
+      --muted: #6c7485;
+      --line: #dfe5f0;
+      --success: #12a36d;
+      --warning: #f2a900;
+      --danger: #e55252;
+      --shadow: 0 20px 50px rgba(23, 32, 51, 0.11);
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at top left, #e4ebff 0, transparent 30%), var(--bg);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: rgba(246, 248, 252, 0.82);
+      border-bottom: 1px solid rgba(223, 229, 240, 0.8);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 78px;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      font-size: 1.3rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      color: white;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      box-shadow: 0 12px 24px rgba(49, 87, 255, 0.28);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex: 1;
+      flex-wrap: nowrap;
+      min-width: 0;
+    }
+
+    .nav-links a {
+      padding: 10px 14px;
+      color: var(--muted);
+      border-radius: 999px;
+      font-weight: 650;
+      font-size: 0.94rem;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--primary);
+      background: #e9efff;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      flex-wrap: nowrap;
+    }
+
+    .btn {
+      border: 0;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-weight: 750;
+      color: var(--text);
+      background: #edf1f8;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      box-shadow: 0 14px 28px rgba(49, 87, 255, 0.25);
+    }
+
+    .btn-outline {
+      color: var(--primary);
+      background: transparent;
+      border: 1px solid #cbd7ff;
+    }
+
+    .hero {
+      padding: 78px 0 44px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding: 8px 12px;
+      color: var(--primary-dark);
+      background: #e9efff;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      line-height: 1.12;
+      letter-spacing: -0.04em;
+    }
+
+    h1 {
+      font-size: clamp(2.7rem, 6vw, 5.4rem);
+    }
+
+    h2 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+    }
+
+    h3 {
+      font-size: 1.22rem;
+    }
+
+    .lead {
+      max-width: 650px;
+      margin: 24px 0 0;
+      color: var(--muted);
+      font-size: 1.12rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+    }
+
+    .hero-card {
+      position: relative;
+      padding: 24px;
+      border: 1px solid rgba(223, 229, 240, 0.85);
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, 0.82);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -90px -80px auto auto;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(49, 87, 255, 0.2), transparent 68%);
+    }
+
+    .score-card {
+      position: relative;
+      display: grid;
+      gap: 16px;
+    }
+
+    .profile-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px;
+      background: var(--surface-soft);
+      border-radius: var(--radius-md);
+    }
+
+    .profile-row span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .progress {
+      height: 10px;
+      background: #d9e2f5;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--success));
+      border-radius: inherit;
+    }
+
+    .section {
+      padding: 54px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .section-head p {
+      max-width: 560px;
+      margin: 10px 0 0;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .grid-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .grid-5 {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .card {
+      padding: 22px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      box-shadow: 0 12px 30px rgba(23, 32, 51, 0.06);
+    }
+
+    .card p {
+      margin: 10px 0 0;
+      color: var(--muted);
+    }
+
+    .icon {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      margin-bottom: 16px;
+      color: white;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      font-weight: 900;
+    }
+
+    .pain-card {
+      border-left: 5px solid var(--danger);
+    }
+
+    .feature-card {
+      min-height: 210px;
+    }
+
+    .steps {
+      counter-reset: step;
+    }
+
+    .step {
+      position: relative;
+      padding-left: 68px;
+    }
+
+    .step::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      top: 22px;
+      left: 22px;
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      color: #fff;
+      background: var(--primary);
+      border-radius: 50%;
+      font-weight: 900;
+    }
+
+    .pricing {
+      align-items: stretch;
+    }
+
+    .price-card {
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .price-card.highlight,
+    .price-card.selected {
+      border-color: #9fb0ff;
+      box-shadow: var(--shadow);
+      transform: translateY(-8px);
+    }
+
+    .price-card.selected::after {
+      content: "Selected";
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      padding: 5px 9px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 850;
+    }
+
+    .price-card:focus-visible {
+      outline: 4px solid rgba(49, 87, 255, 0.18);
+      outline-offset: 4px;
+    }
+
+    .price {
+      margin: 14px 0;
+      font-size: 2.4rem;
+      font-weight: 900;
+      letter-spacing: -0.05em;
+    }
+
+    .price small {
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 650;
+    }
+
+    .list {
+      display: grid;
+      gap: 10px;
+      padding: 0;
+      margin: 18px 0 0;
+      list-style: none;
+    }
+
+    .list li {
+      display: flex;
+      gap: 10px;
+      color: var(--muted);
+    }
+
+    .list li::before {
+      content: "+";
+      color: var(--success);
+      font-weight: 900;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .tabs {
+      position: sticky;
+      top: 96px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .tab {
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 16px;
+      padding: 16px;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .tab.active {
+      color: #fff;
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      box-shadow: 0 14px 26px rgba(49, 87, 255, 0.22);
+    }
+
+    .panel {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .app-shell {
+      padding: 22px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .match-layout {
+      grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.65fr);
+      align-items: start;
+    }
+
+    .language-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .field label {
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 750;
+    }
+
+    .input,
+    .textarea,
+    .select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 13px 14px;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+    }
+
+    .textarea {
+      min-height: 118px;
+      resize: vertical;
+    }
+
+    .input:focus,
+    .textarea:focus,
+    .select:focus {
+      border-color: #9fb0ff;
+      box-shadow: 0 0 0 4px rgba(49, 87, 255, 0.1);
+    }
+
+    .multi-select {
+      position: relative;
+    }
+
+    .region-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      min-height: 54px;
+      padding: 10px 12px;
+      text-align: left;
+      color: var(--text);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      cursor: pointer;
+    }
+
+    .region-toggle:focus {
+      border-color: #9fb0ff;
+      box-shadow: 0 0 0 4px rgba(49, 87, 255, 0.1);
+      outline: none;
+    }
+
+    .selected-region-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .selected-region-chip {
+      display: inline-flex;
+      align-items: center;
+      max-width: 100%;
+      padding: 6px 9px;
+      color: var(--primary-dark);
+      background: #e9efff;
+      border: 1px solid #b8c6ff;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .region-placeholder {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .region-arrow {
+      color: var(--muted);
+      flex-shrink: 0;
+      font-weight: 900;
+    }
+
+    .region-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      z-index: 10;
+      display: none;
+      max-height: 220px;
+      overflow-y: auto;
+      padding: 10px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .multi-select.open .region-menu {
+      display: grid;
+      gap: 8px;
+    }
+
+    .option-chip {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 12px;
+      color: var(--muted);
+      background: #f5f7fb;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 750;
+    }
+
+    .option-chip input {
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .option-chip:has(input:checked) {
+      color: var(--primary-dark);
+      background: #e9efff;
+      border-color: #b8c6ff;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    .form-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .save-status {
+      color: var(--success);
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .ai-output {
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+      padding: 18px;
+      background: #f4f7ff;
+      border: 1px solid #dbe4ff;
+      border-radius: var(--radius-md);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 10px;
+      color: var(--primary-dark);
+      background: #e8eeff;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: #fff;
+    }
+
+    .table-wrap.scrollable {
+      max-height: 360px;
+      overflow: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+    }
+
+    th,
+    td {
+      padding: 15px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      color: var(--muted);
+      background: #f8faff;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .status {
+      display: inline-flex;
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 850;
+    }
+
+    .status.green {
+      color: #08724b;
+      background: #dcf8ee;
+    }
+
+    .status.yellow {
+      color: #8a5e00;
+      background: #fff1c7;
+    }
+
+    .status.red {
+      color: #a02f2f;
+      background: #ffe1e1;
+    }
+
+    .calendar {
+      display: grid;
+      gap: 12px;
+    }
+
+    .deadline {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: #fff;
+    }
+
+    .date-box {
+      padding: 10px;
+      text-align: center;
+      color: #fff;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      font-weight: 900;
+    }
+
+    .date-box small {
+      display: block;
+      opacity: 0.82;
+      font-size: 0.75rem;
+    }
+
+    .kanban {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(160px, 1fr));
+      gap: 14px;
+    }
+
+    .kanban-col {
+      min-width: 0;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: #f5f7fb;
+      border: 1px solid var(--line);
+    }
+
+    .task {
+      margin-top: 12px;
+      padding: 14px;
+      background: #fff;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      font-size: 0.92rem;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+
+    .track-task-grid {
+      grid-template-columns: 1.05fr 1.25fr;
+    }
+
+    #track-panel .kanban {
+      grid-template-columns: 1fr;
+    }
+
+    .faq details {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .faq summary {
+      cursor: pointer;
+      font-weight: 850;
+    }
+
+    .faq p {
+      margin: 10px 0 0;
+      color: var(--muted);
+    }
+
+    .signup {
+      padding: 38px;
+      color: #fff;
+      background: linear-gradient(135deg, #162044, #3157ff 55%, #6e45ff);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .signup p {
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .signup-form {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      max-width: 560px;
+      margin-top: 22px;
+    }
+
+    .signup-message {
+      display: none;
+      max-width: 560px;
+      margin-top: 14px;
+      padding: 12px 14px;
+      color: #0d5137;
+      background: #dcf8ee;
+      border-radius: 14px;
+      font-weight: 750;
+    }
+
+    .signup-message.active {
+      display: block;
+    }
+
+    .password-setup {
+      display: none;
+      max-width: 560px;
+      margin-top: 16px;
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: var(--radius-md);
+    }
+
+    .password-setup.active {
+      display: grid;
+      gap: 14px;
+    }
+
+    .footer {
+      padding: 38px 0 48px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      place-items: center;
+      padding: 20px;
+      background: rgba(23, 32, 51, 0.54);
+    }
+
+    .modal.active {
+      display: grid;
+    }
+
+    .modal-card {
+      width: min(440px, 100%);
+      padding: 26px;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .modal-close {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border: 0;
+      border-radius: 50%;
+      color: var(--muted);
+      background: #edf1f8;
+      cursor: pointer;
+      font-weight: 900;
+    }
+
+    .login-form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .user-nav,
+    .dashboard-welcome {
+      display: none;
+    }
+
+    body.logged-in .guest-only {
+      display: none;
+    }
+
+    body.logged-in .user-nav {
+      display: flex;
+    }
+
+    body.logged-in .dashboard-welcome {
+      display: grid;
+    }
+
+    body.logged-in .brand {
+      font-size: 1.16rem;
+    }
+
+    body.logged-in .nav-links a {
+      padding: 8px 9px;
+      font-size: 0.9rem;
+    }
+
+    body.logged-in .user-nav {
+      gap: 8px;
+    }
+
+    body.logged-in .user-nav .btn {
+      padding: 10px 12px;
+      font-size: 0.9rem;
+    }
+
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      color: var(--primary-dark);
+      background: #e9efff;
+      border-radius: 999px;
+      font-weight: 850;
+      white-space: nowrap;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .avatar {
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border-radius: 50%;
+      font-size: 0.78rem;
+    }
+
+    .dashboard-welcome {
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+      margin-bottom: 24px;
+      padding: 24px;
+      background: linear-gradient(135deg, #ffffff, #eef4ff);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 12px 30px rgba(23, 32, 51, 0.06);
+    }
+
+    .dashboard-welcome p {
+      margin: 10px 0 0;
+      color: var(--muted);
+    }
+
+    .account-summary {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .account-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 14px;
+      background: #f5f7fb;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+
+    .account-row span {
+      color: var(--muted);
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid,
+      .workspace,
+      .dashboard-welcome,
+      .match-layout,
+      .grid-2,
+      .grid-3,
+      .grid-4,
+      .grid-5,
+      .kanban {
+        grid-template-columns: 1fr;
+      }
+
+      .tabs {
+        position: static;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .section-head {
+        align-items: start;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .container {
+        width: min(100% - 24px, 1180px);
+      }
+
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 14px 0;
+      }
+
+      .nav-actions {
+        width: 100%;
+      }
+
+      .nav-actions .btn {
+        flex: 1;
+      }
+
+      .hero {
+        padding-top: 42px;
+      }
+
+      .form-grid,
+      .signup-form,
+      .deadline {
+        grid-template-columns: 1fr;
+      }
+
+      .tabs {
+        grid-template-columns: 1fr;
+      }
+
+      .region-menu {
+        position: static;
+        margin-top: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="container nav" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="ApplyMate AI home">
+        <span class="brand-mark">A</span>
+        <span>ApplyMate AI</span>
+      </a>
+
+      <div class="nav-links">
+        <a class="active" href="#home">Home</a>
+        <a href="#workspace" data-tab-link="match">Match</a>
+        <a href="#workspace" data-tab-link="track">Track</a>
+        <a href="#workspace" data-tab-link="studio">Studio</a>
+        <a href="#workspace" data-tab-link="final">Final</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </div>
+
+      <div class="nav-actions guest-only">
+        <button class="btn btn-outline" type="button" id="loginButton">Log In</button>
+        <button class="btn btn-primary" type="button" id="signupButton">Sign Up</button>
+      </div>
+      <div class="nav-actions user-nav">
+        <a class="btn btn-outline" href="#workspace">My Workspace</a>
+        <button class="user-pill" type="button" id="myInfoButton"><span class="avatar">L</span> My Info</button>
+        <button class="btn" type="button" id="logoutButton">Log Out</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">AI-powered graduate application workspace</span>
+          <h1>Plan, track, and improve every graduate application in one place.</h1>
+          <p class="lead">
+            ApplyMate AI helps applicants move beyond scattered Excel sheets, Notion pages, and generic checklists by turning their profile, school list, deadlines, SOP, and CV into one intelligent application workspace.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#workspace">Start Matching Schools</a>
+            <a class="btn btn-outline" href="#features">Explore Features</a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="score-card">
+            <div>
+              <h3>AI Readiness Snapshot</h3>
+              <p class="lead" style="font-size: 0.98rem; margin-top: 8px;">Generated from GPA, major, experience, test scores, and target programs.</p>
+            </div>
+            <div class="profile-row">
+              <div>
+                <span>Readiness Score</span>
+                <strong>82 / 100</strong>
+              </div>
+              <div>
+                <span>School List Balance</span>
+                <strong>Healthy</strong>
+              </div>
+            </div>
+            <div>
+              <div class="progress" aria-label="Readiness score">
+                <div class="progress-fill" style="width: 82%;"></div>
+              </div>
+            </div>
+            <div class="grid grid-2">
+              <div class="card">
+                <strong>Strength</strong>
+                <p>Clear business analytics direction with relevant internship experience.</p>
+              </div>
+              <div class="card">
+                <strong>Risk</strong>
+                <p>SOP needs stronger connection between projects and target program outcomes.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Why Applicants Need ApplyMate AI</h2>
+            <p>Traditional tools store information, but they do not explain what to do next or how to improve application quality.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-3">
+          <article class="card pain-card">
+            <h3>School selection is unclear</h3>
+            <p>Applicants often do not know whether a program is reach, target, or safety for their background.</p>
+          </article>
+          <article class="card pain-card">
+            <h3>Deadlines become messy</h3>
+            <p>Application, scholarship, test score, interview, and deposit deadlines are easy to miss.</p>
+          </article>
+          <article class="card pain-card">
+            <h3>Materials are hard to improve</h3>
+            <p>SOP and CV drafts need program-specific feedback, not generic grammar edits.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Core Features</h2>
+            <p>Four connected workspaces support applicants from early exploration to final decision preparation.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-4">
+          <article class="card feature-card">
+            <div class="icon">M</div>
+            <h3>Match</h3>
+            <p>Build an applicant profile, assess readiness, and receive AI-recommended graduate programs with fit scores.</p>
+          </article>
+          <article class="card feature-card">
+            <div class="icon">T</div>
+            <h3>Track</h3>
+            <p>Monitor application progress, deadlines, task priorities, and requirement checklists across all programs.</p>
+          </article>
+          <article class="card feature-card">
+            <div class="icon">S</div>
+            <h3>Studio</h3>
+            <p>Improve SOP storyline, CV bullets, program alignment, and revision priorities with AI feedback.</p>
+          </article>
+          <article class="card feature-card">
+            <div class="icon">F</div>
+            <h3>Final Prep</h3>
+            <p>Compare offers, prepare interviews, manage deposits, and plan final decisions with structured AI support.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>How It Works</h2>
+            <p>A simple workflow connects profile building, program matching, progress tracking, material improvement, and final preparation.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-5 steps">
+          <article class="card step">
+            <h3>Build Profile</h3>
+            <p>Enter academic background, experience, scores, goals, region, budget, and target major.</p>
+          </article>
+          <article class="card step">
+            <h3>Match Programs</h3>
+            <p>Receive fit score, reach/target/safety category, and AI explanation for each recommendation.</p>
+          </article>
+          <article class="card step">
+            <h3>Track Applications</h3>
+            <p>Manage each program's status, deadline, requirements, and next task.</p>
+          </article>
+          <article class="card step">
+            <h3>Improve Materials</h3>
+            <p>Turn experience into a stronger SOP storyline and CV bullets tailored to target programs.</p>
+          </article>
+          <article class="card step">
+            <h3>Final Prep</h3>
+            <p>Prepare interviews, compare offers, and make final enrollment decisions.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="workspace" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Web Prototype</span>
+            <h2>Interactive Application Workspace</h2>
+            <p>Switch between Match, Track, and Studio to demonstrate the main webpages and AI-powered outputs.</p>
+          </div>
+        </div>
+
+        <div class="dashboard-welcome">
+          <div>
+            <span class="eyebrow">Personal Workspace</span>
+            <h2>Welcome back, Luo Jingwen</h2>
+            <p>Your graduate application profile is ready. Continue from Match Profile, review deadlines, or improve SOP and CV materials.</p>
+            <p><strong>Current Plan:</strong> <span id="currentPlanLabel">Free</span></p>
+          </div>
+          <div class="grid grid-2">
+            <div class="card">
+              <strong>Readiness</strong>
+              <p id="dashboardReadiness">82 / 100</p>
+            </div>
+            <div class="card">
+              <strong>Programs</strong>
+              <p id="dashboardPrograms">8 tracked</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="workspace">
+          <aside class="tabs" aria-label="Workspace tabs">
+            <button class="tab active" type="button" data-tab="match">Match Profile</button>
+            <button class="tab" type="button" data-tab="track">Track Dashboard</button>
+            <button class="tab" type="button" data-tab="studio">SOP & CV Studio</button>
+            <button class="tab" type="button" data-tab="final">Final Prep</button>
+          </aside>
+
+          <div class="app-shell">
+            <section class="panel active" id="match-panel">
+              <div class="section-head">
+                <div>
+                  <h2>Match: Applicant Profile & AI Program Matching</h2>
+                  <p>Answer the earliest application questions: which programs fit me, where is my background strong or weak, and how balanced is my school list?</p>
+                </div>
+              </div>
+
+              <div class="grid match-layout">
+                <form class="card form-grid" id="profileForm">
+                  <div class="field">
+                    <label for="gpa">GPA</label>
+                    <input class="input" id="gpa" type="text" value="3.65 / 4.0">
+                  </div>
+                  <div class="field">
+                    <label for="major">Major</label>
+                    <input class="input" id="major" type="text" value="Information Systems">
+                  </div>
+                  <div class="field">
+                    <label>Language Test</label>
+                    <div class="language-grid">
+                      <select class="select" id="languageType" aria-label="Language test type">
+                        <option>IELTS</option>
+                        <option>TOEFL iBT</option>
+                        <option>PTE Academic</option>
+                        <option>Duolingo English Test</option>
+                        <option>Cambridge English</option>
+                        <option>Not Taken Yet</option>
+                      </select>
+                      <input class="input" id="languageScore" type="text" value="7.0" placeholder="Score" aria-label="Language test score">
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label>Target Region</label>
+                    <div class="multi-select" id="regionOptions">
+                      <button class="region-toggle" type="button" id="regionToggle" aria-expanded="false">
+                        <span class="selected-region-list" id="selectedRegionList"></span>
+                        <span class="region-arrow">v</span>
+                      </button>
+                      <div class="region-menu" id="regionMenu" aria-label="Target regions">
+                        <label class="option-chip"><input type="checkbox" name="region" value="United States" checked><span>United States</span></label>
+                        <label class="option-chip"><input type="checkbox" name="region" value="United Kingdom"><span>United Kingdom</span></label>
+                        <label class="option-chip"><input type="checkbox" name="region" value="Canada"><span>Canada</span></label>
+                        <label class="option-chip"><input type="checkbox" name="region" value="Hong Kong"><span>Hong Kong</span></label>
+                        <label class="option-chip"><input type="checkbox" name="region" value="Singapore"><span>Singapore</span></label>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="field full">
+                    <label for="experience">Internship / Research / Projects</label>
+                    <textarea class="textarea" id="experience">Data analyst internship, database course project, customer segmentation project, and MIS capstone experience.</textarea>
+                  </div>
+                  <div class="field">
+                    <label for="targetMajor">Target Major</label>
+                    <input class="input" id="targetMajor" type="text" value="Business Analytics / MIS">
+                  </div>
+                  <div class="field">
+                    <label for="budget">Budget</label>
+                    <input class="input" id="budget" type="text" value="$55,000 per year">
+                  </div>
+                  <div class="field full">
+                    <label for="career">Career Goal</label>
+                    <input class="input" id="career" type="text" value="Become a product analyst or data consultant">
+                  </div>
+                  <div class="full form-actions">
+                    <button class="btn btn-outline" type="button" id="saveProfile">Save Profile</button>
+                    <button class="btn btn-primary" type="button" id="generateMatch">Generate AI Assessment</button>
+                    <span class="save-status" id="profileSaveStatus" aria-live="polite"></span>
+                  </div>
+                </form>
+
+                <div class="card">
+                  <h3>AI Readiness Assessment</h3>
+                  <div class="ai-output" id="matchOutput">
+                    <div class="pill-row">
+                      <span class="pill">Readiness Score: 82</span>
+                      <span class="pill">Strength: Analytics projects</span>
+                      <span class="pill">Risk: SOP positioning</span>
+                    </div>
+                    <p><strong>AI Summary:</strong> The applicant has a solid MIS and analytics background with relevant project experience. To improve competitiveness, the school list should include a balanced mix and the SOP should connect technical skills with business decision-making impact.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="section" style="padding-bottom: 0;">
+                <div class="table-wrap scrollable">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Recommended Program</th>
+                        <th>Fit Score</th>
+                        <th>Category</th>
+                        <th>AI Explanation</th>
+                      </tr>
+                    </thead>
+                    <tbody id="recommendedProgramsBody">
+                      <tr>
+                        <td>NYU MS in Management of Technology</td>
+                        <td>86</td>
+                        <td><span class="status yellow">Target</span></td>
+                        <td>Strong alignment with MIS background, analytics career goal, and project-based experience.</td>
+                      </tr>
+                      <tr>
+                        <td>Carnegie Mellon MSIT</td>
+                        <td>74</td>
+                        <td><span class="status red">Reach</span></td>
+                        <td>Excellent fit by interest, but competitiveness is high and SOP must show stronger technical depth.</td>
+                      </tr>
+                      <tr>
+                        <td>University of Maryland MSBA</td>
+                        <td>90</td>
+                        <td><span class="status green">Safety</span></td>
+                        <td>Good academic and career fit with manageable admission risk based on profile strength.</td>
+                      </tr>
+                      <tr>
+                        <td>Columbia MS in Applied Analytics</td>
+                        <td>76</td>
+                        <td><span class="status red">Reach</span></td>
+                        <td>Strong career alignment, but the applicant should show stronger quantitative evidence and leadership examples.</td>
+                      </tr>
+                      <tr>
+                        <td>USC MS in Analytics</td>
+                        <td>84</td>
+                        <td><span class="status yellow">Target</span></td>
+                        <td>Good match for data analytics goals, especially if the CV highlights Python, SQL, and project impact.</td>
+                      </tr>
+                      <tr>
+                        <td>Northeastern MS in Business Analytics</td>
+                        <td>88</td>
+                        <td><span class="status yellow">Target</span></td>
+                        <td>Co-op and practical analytics focus fit the applicant's internship background and career direction.</td>
+                      </tr>
+                      <tr>
+                        <td>Boston University MS in Applied Business Analytics</td>
+                        <td>85</td>
+                        <td><span class="status yellow">Target</span></td>
+                        <td>Balanced option with strong fit for business analytics and product analyst career goals.</td>
+                      </tr>
+                      <tr>
+                        <td>Arizona State MS in Business Analytics</td>
+                        <td>92</td>
+                        <td><span class="status green">Safety</span></td>
+                        <td>Lower admission risk and strong curriculum fit make it a useful safety option.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="ai-output">
+                  <strong>School List Builder Insight</strong>
+                  <p id="schoolListInsight">Your current list has 2 reach, 4 target, and 2 safety programs. AI considers this a balanced school list, with enough ambitious options while keeping realistic admission risk.</p>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel" id="track-panel">
+              <div class="section-head">
+                <div>
+                  <h2>Track: Application Progress, Deadlines & Tasks</h2>
+                  <p>Keep every program's status, upcoming deadline, requirement checklist, and next step in one dashboard.</p>
+                </div>
+              </div>
+
+              <div class="grid grid-3">
+                <article class="card">
+                  <h3>Total Programs</h3>
+                  <p class="price" id="trackTotalPrograms">8</p>
+                  <span class="status green" id="trackOverallStatus">On Track</span>
+                </article>
+                <article class="card">
+                  <h3>Upcoming Deadlines</h3>
+                  <p class="price" id="trackDeadlineCount">5</p>
+                  <span class="status yellow">Next 14 Days</span>
+                </article>
+                <article class="card">
+                  <h3>AI Next Step</h3>
+                  <p id="trackNextStep">Finish NYU SOP revision before requesting recommendation letter follow-up.</p>
+                </article>
+              </div>
+
+              <div class="section" style="padding-bottom: 0;">
+                <div class="table-wrap scrollable">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Program</th>
+                        <th>Status</th>
+                        <th>Deadline</th>
+                        <th>Risk</th>
+                        <th>AI Recommended Next Step</th>
+                      </tr>
+                    </thead>
+                    <tbody id="trackProgramsBody">
+                      <tr>
+                        <td>NYU Management of Technology</td>
+                        <td>Drafting SOP</td>
+                        <td>Jan 15</td>
+                        <td><span class="status yellow">Medium</span></td>
+                        <td>Complete program-specific SOP paragraph and CV keyword alignment.</td>
+                      </tr>
+                      <tr>
+                        <td>CMU MSIT</td>
+                        <td>Researching Requirements</td>
+                        <td>Dec 20</td>
+                        <td><span class="status red">High</span></td>
+                        <td>Confirm recommendation requirements and test score submission rules today.</td>
+                      </tr>
+                      <tr>
+                        <td>Maryland MSBA</td>
+                        <td>Ready to Submit</td>
+                        <td>Feb 1</td>
+                        <td><span class="status green">Low</span></td>
+                        <td>Final review application form and scholarship deadline.</td>
+                      </tr>
+                      <tr>
+                        <td>Columbia Applied Analytics</td>
+                        <td>Preparing CV</td>
+                        <td>Jan 10</td>
+                        <td><span class="status yellow">Medium</span></td>
+                        <td>Add measurable project outcomes and align CV keywords with analytics requirements.</td>
+                      </tr>
+                      <tr>
+                        <td>USC Analytics</td>
+                        <td>Drafting SOP</td>
+                        <td>Jan 20</td>
+                        <td><span class="status yellow">Medium</span></td>
+                        <td>Strengthen the paragraph connecting Python and SQL projects to business impact.</td>
+                      </tr>
+                      <tr>
+                        <td>Northeastern Business Analytics</td>
+                        <td>Recommendation Pending</td>
+                        <td>Feb 15</td>
+                        <td><span class="status green">Low</span></td>
+                        <td>Send recommender a short program summary and updated CV this week.</td>
+                      </tr>
+                      <tr>
+                        <td>Boston University Applied Business Analytics</td>
+                        <td>Requirements Checked</td>
+                        <td>Mar 1</td>
+                        <td><span class="status green">Low</span></td>
+                        <td>Create a task checklist for SOP, CV, transcript, and scholarship materials.</td>
+                      </tr>
+                      <tr>
+                        <td>Arizona State Business Analytics</td>
+                        <td>Not Started</td>
+                        <td>Mar 15</td>
+                        <td><span class="status green">Low</span></td>
+                        <td>Start application form after higher-priority January deadlines are completed.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="grid grid-2 track-task-grid section" style="padding-bottom: 0;">
+                <div class="card">
+                  <h3>Deadline Calendar</h3>
+                  <div class="calendar" id="deadlineCalendar">
+                    <div class="deadline">
+                      <div class="date-box"><small>DEC</small>20</div>
+                      <div>
+                        <strong>CMU Application Deadline</strong>
+                        <p>AI warning: deadline conflicts with IELTS score report processing time.</p>
+                      </div>
+                      <span class="status red">Urgent</span>
+                    </div>
+                    <div class="deadline">
+                      <div class="date-box"><small>JAN</small>15</div>
+                      <div>
+                        <strong>NYU Application Deadline</strong>
+                        <p>AI reminder: SOP and recommendation letter are still incomplete.</p>
+                      </div>
+                      <span class="status yellow">Soon</span>
+                    </div>
+                    <div class="deadline">
+                      <div class="date-box"><small>FEB</small>01</div>
+                      <div>
+                        <strong>Maryland Scholarship Deadline</strong>
+                        <p>AI note: submit scholarship essay one week before application deadline.</p>
+                      </div>
+                      <span class="status green">Planned</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card">
+                  <h3>Smart Task List</h3>
+                  <div class="kanban" id="smartTaskList">
+                    <div class="kanban-col">
+                      <strong>High Priority</strong>
+                      <div class="task">Revise CMU SOP technical experience paragraph.</div>
+                      <div class="task">Check transcript upload requirement.</div>
+                    </div>
+                    <div class="kanban-col">
+                      <strong>This Week</strong>
+                      <div class="task">Email recommender with deadline summary.</div>
+                      <div class="task">Polish CV impact metrics.</div>
+                    </div>
+                    <div class="kanban-col">
+                      <strong>Later</strong>
+                      <div class="task">Prepare interview question bank.</div>
+                      <div class="task">Compare offer deposit dates.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ai-output">
+                <strong>Weekly Progress Report</strong>
+                <p id="weeklyProgressReport">You completed 6 of 9 planned tasks this week. Main risk: two early deadlines still require SOP revision and recommendation confirmation. Next week, focus on CMU first, then NYU material polishing.</p>
+              </div>
+            </section>
+
+            <section class="panel" id="studio-panel">
+              <div class="section-head">
+                <div>
+                  <h2>Studio: SOP & CV Optimization Workspace</h2>
+                  <p>Transform experiences into an application story and make each SOP or CV more aligned with the target program.</p>
+                </div>
+              </div>
+
+              <div class="grid grid-2">
+                <form class="card form-grid">
+                  <div class="field full">
+                    <label for="story">Academic, Internship, Research, and Project Background</label>
+                    <textarea class="textarea" id="story">I studied information systems, completed a customer segmentation project, interned as a data analyst, and want to use analytics to support business decisions.</textarea>
+                  </div>
+                  <div class="field full">
+                    <label for="programReq">Target Program Requirement</label>
+                    <textarea class="textarea" id="programReq">The program values analytical thinking, business communication, data-driven problem solving, and leadership potential.</textarea>
+                  </div>
+                  <div class="field full">
+                    <label for="draft">SOP / CV Draft Text</label>
+                    <textarea class="textarea" id="draft">Worked on data analysis projects and learned how to use Python and SQL. Interested in business analytics.</textarea>
+                  </div>
+                  <div class="full">
+                    <button class="btn btn-primary" type="button" id="generateStudio">Generate AI Feedback</button>
+                  </div>
+                </form>
+
+                <div class="card">
+                  <h3>SOP Storyline Builder</h3>
+                  <div class="ai-output" id="studioOutput">
+                    <p><strong>Personal Positioning:</strong> An MIS applicant who connects data analytics with practical business decision-making.</p>
+                    <p><strong>Core Theme:</strong> From technical data analysis to strategic product and customer insight.</p>
+                    <p><strong>SOP Outline:</strong> Background motivation -> analytics project -> internship impact -> target program fit -> career goal.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-3 section" style="padding-bottom: 0;">
+                <article class="card">
+                  <h3>CV Optimizer</h3>
+                  <p><strong>Before:</strong> Worked on data analysis projects.</p>
+                  <p><strong>After:</strong> Built a customer segmentation model using Python and SQL, translating behavioral data into marketing recommendations for three user groups.</p>
+                </article>
+                <article class="card">
+                  <h3>Program-Specific Feedback</h3>
+                  <p>Your draft mentions analytics skills but does not yet explain why this specific program's curriculum, lab, or career resources fit your goals.</p>
+                </article>
+                <article class="card">
+                  <h3>Revision Checklist</h3>
+                  <ul class="list">
+                    <li>Add one measurable project result.</li>
+                    <li>Connect internship tasks to target career goal.</li>
+                    <li>Mention two program-specific resources.</li>
+                    <li>Reduce generic motivation statements.</li>
+                  </ul>
+                </article>
+              </div>
+            </section>
+
+            <section class="panel" id="final-panel">
+              <div class="section-head">
+                <div>
+                  <h2>Final Prep: Offer, Interview & Decision Support</h2>
+                  <p>This page extends the workflow after applications are submitted, helping users prepare interviews and compare offers.</p>
+                </div>
+              </div>
+
+              <div class="grid grid-3">
+                <article class="card">
+                  <div class="icon">I</div>
+                  <h3>Interview Prep</h3>
+                  <p>Generate program-specific interview questions and practice answers based on SOP, CV, and target school.</p>
+                </article>
+                <article class="card">
+                  <div class="icon">O</div>
+                  <h3>Offer Comparison</h3>
+                  <p>Compare tuition, scholarship, location, curriculum, career outcomes, and visa considerations.</p>
+                </article>
+                <article class="card">
+                  <div class="icon">D</div>
+                  <h3>Decision Timeline</h3>
+                  <p>Track deposit deadlines and receive AI reminders before final enrollment decisions.</p>
+                </article>
+              </div>
+
+              <div class="ai-output">
+                <strong>AI Decision Note</strong>
+                <p>Program A has better scholarship support and lower financial risk, while Program B has stronger career placement in product analytics. If career location is the top priority, Program B may provide higher long-term fit.</p>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Pricing</h2>
+            <p>Plans are designed for different levels of application complexity and AI support.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-3 pricing">
+          <article class="card price-card" data-plan-card role="button" tabindex="0" aria-pressed="false">
+            <h3>Free</h3>
+            <p class="price">$0 <small>/ month</small></p>
+            <ul class="list">
+              <li>Basic profile builder</li>
+              <li>Limited school list</li>
+              <li>Deadline tracker</li>
+              <li>Basic requirement checklist</li>
+            </ul>
+            <button class="btn btn-outline" type="button" style="margin-top: 22px;" data-plan-select>Choose Free</button>
+          </article>
+          <article class="card price-card selected" data-plan-card role="button" tabindex="0" aria-pressed="true">
+            <h3>Premium</h3>
+            <p class="price">$19 <small>/ month</small></p>
+            <ul class="list">
+              <li>AI readiness assessment</li>
+              <li>Program matching and fit score</li>
+              <li>Smart task list</li>
+              <li>SOP storyline builder</li>
+            </ul>
+            <button class="btn btn-primary" type="button" style="margin-top: 22px;" data-plan-select>Choose Premium</button>
+          </article>
+          <article class="card price-card" data-plan-card role="button" tabindex="0" aria-pressed="false">
+            <h3>Pro</h3>
+            <p class="price">$49 <small>/ month</small></p>
+            <ul class="list">
+              <li>Unlimited program tracking</li>
+              <li>Program-specific SOP and CV feedback</li>
+              <li>Weekly progress report</li>
+              <li>Offer and interview preparation</li>
+            </ul>
+            <button class="btn btn-outline" type="button" style="margin-top: 22px;" data-plan-select>Choose Pro</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>FAQ</h2>
+            <p>Common concerns about AI writing, admission outcomes, and privacy.</p>
+          </div>
+        </div>
+
+        <div class="card faq">
+          <details open>
+            <summary>Does ApplyMate AI write the SOP for users?</summary>
+            <p>No. ApplyMate AI is designed to guide structure, positioning, feedback, and revision. Users remain responsible for their own authentic writing.</p>
+          </details>
+          <details>
+            <summary>Does ApplyMate AI guarantee admission?</summary>
+            <p>No. The product improves planning quality and material preparation, but admission decisions depend on universities and many external factors.</p>
+          </details>
+          <details>
+            <summary>How does ApplyMate AI handle privacy?</summary>
+            <p>User profile, school list, deadlines, and draft text should be protected with clear data permissions, secure storage, and user-controlled deletion.</p>
+          </details>
+          <details>
+            <summary>How is this better than Excel, Notion, or a normal checklist?</summary>
+            <p>ApplyMate AI does not only store tasks. It interprets applicant profiles, explains program fit, detects risks, prioritizes tasks, and gives program-specific material feedback.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section guest-only" id="signup">
+      <div class="container signup">
+        <h2>Ready to build a smarter application plan?</h2>
+        <p>Join ApplyMate AI and turn your graduate application process into a clear, AI-supported workspace.</p>
+        <form class="signup-form">
+          <input class="input" id="signupEmail" type="email" placeholder="Enter your email" aria-label="Email address">
+          <button class="btn btn-primary" type="button" id="createAccountButton">Create Free Account</button>
+        </form>
+        <div class="signup-message" id="signupMessage" aria-live="polite"></div>
+        <form class="password-setup" id="passwordSetup">
+          <div class="field">
+            <label for="newPassword">Set Password</label>
+            <input class="input" id="newPassword" type="password" placeholder="Create a password">
+          </div>
+          <div class="field">
+            <label for="confirmPassword">Confirm Password</label>
+            <input class="input" id="confirmPassword" type="password" placeholder="Confirm your password">
+          </div>
+          <button class="btn btn-primary" type="button" id="setPasswordButton">Set Password & Log In</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>ApplyMate AI | Graduate application workspace prototype for Web</p>
+      <p>Customer Support: support@applymate.ai | +1 (555) 240-1188</p>
+    </div>
+  </footer>
+
+  <div class="modal" id="loginModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+      <div class="modal-head">
+        <div>
+          <h3 id="loginTitle">Log In</h3>
+          <p style="margin: 6px 0 0; color: var(--muted);">Continue to your ApplyMate AI workspace.</p>
+        </div>
+        <button class="modal-close" type="button" id="closeLogin" aria-label="Close login modal">x</button>
+      </div>
+      <form class="login-form">
+        <div class="field">
+          <label for="loginEmail">Email</label>
+          <input class="input" id="loginEmail" type="email" placeholder="student@example.com">
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input class="input" id="loginPassword" type="password" placeholder="Enter password">
+        </div>
+        <button class="btn btn-primary" type="button" id="loginSubmit">Log In</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="paymentModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="paymentTitle">
+      <div class="modal-head">
+        <div>
+          <h3 id="paymentTitle">Complete Payment</h3>
+          <p id="paymentSummary" style="margin: 6px 0 0; color: var(--muted);">Upgrade your ApplyMate AI plan.</p>
+        </div>
+        <button class="modal-close" type="button" id="closePayment" aria-label="Close payment modal">x</button>
+      </div>
+      <form class="login-form">
+        <div class="field">
+          <label for="cardName">Name on Card</label>
+          <input class="input" id="cardName" type="text" placeholder="Luo Jingwen">
+        </div>
+        <div class="field">
+          <label for="cardNumber">Card Number</label>
+          <input class="input" id="cardNumber" type="text" placeholder="4242 4242 4242 4242">
+        </div>
+        <div class="language-grid">
+          <div class="field">
+            <label for="cardExpiry">Expiry</label>
+            <input class="input" id="cardExpiry" type="text" placeholder="MM / YY">
+          </div>
+          <div class="field">
+            <label for="cardCvc">CVC</label>
+            <input class="input" id="cardCvc" type="text" placeholder="123">
+          </div>
+        </div>
+        <button class="btn btn-primary" type="button" id="completePayment">Pay & Continue</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="accountModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+      <div class="modal-head">
+        <div>
+          <h3 id="accountTitle">My Info</h3>
+          <p style="margin: 6px 0 0; color: var(--muted);">Your account and subscription details.</p>
+        </div>
+        <button class="modal-close" type="button" id="closeAccount" aria-label="Close account modal">x</button>
+      </div>
+      <div class="account-summary">
+        <div class="account-row">
+          <span>Name</span>
+          <strong>Luo Jingwen</strong>
+        </div>
+        <div class="account-row">
+          <span>Email</span>
+          <strong id="accountEmail">student@example.com</strong>
+        </div>
+        <div class="account-row">
+          <span>Current Plan</span>
+          <strong id="accountPlan">Free</strong>
+        </div>
+        <div class="account-row">
+          <span>Status</span>
+          <strong>Active</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll(".tab");
+    const panels = document.querySelectorAll(".panel");
+    const tabLinks = document.querySelectorAll("[data-tab-link]");
+    const planCards = document.querySelectorAll("[data-plan-card]");
+    const loginButton = document.getElementById("loginButton");
+    const signupButton = document.getElementById("signupButton");
+    const loginModal = document.getElementById("loginModal");
+    const closeLogin = document.getElementById("closeLogin");
+    const logoutButton = document.getElementById("logoutButton");
+    const paymentModal = document.getElementById("paymentModal");
+    const closePayment = document.getElementById("closePayment");
+    const paymentTitle = document.getElementById("paymentTitle");
+    const paymentSummary = document.getElementById("paymentSummary");
+    const completePayment = document.getElementById("completePayment");
+    const currentPlanLabel = document.getElementById("currentPlanLabel");
+    const myInfoButton = document.getElementById("myInfoButton");
+    const accountModal = document.getElementById("accountModal");
+    const closeAccount = document.getElementById("closeAccount");
+    const accountEmail = document.getElementById("accountEmail");
+    const accountPlan = document.getElementById("accountPlan");
+    const createAccountButton = document.getElementById("createAccountButton");
+    const signupEmail = document.getElementById("signupEmail");
+    const signupMessage = document.getElementById("signupMessage");
+    const passwordSetup = document.getElementById("passwordSetup");
+    const newPassword = document.getElementById("newPassword");
+    const confirmPassword = document.getElementById("confirmPassword");
+    const setPasswordButton = document.getElementById("setPasswordButton");
+    const loginSubmit = document.getElementById("loginSubmit");
+    const profileFields = ["gpa", "major", "languageType", "languageScore", "experience", "targetMajor", "budget", "career"];
+    const profileSaveStatus = document.getElementById("profileSaveStatus");
+    const regionOptions = document.getElementById("regionOptions");
+    const regionToggle = document.getElementById("regionToggle");
+    const selectedRegionList = document.getElementById("selectedRegionList");
+    const recommendedProgramsBody = document.getElementById("recommendedProgramsBody");
+    const schoolListInsight = document.getElementById("schoolListInsight");
+    const dashboardReadiness = document.getElementById("dashboardReadiness");
+    const dashboardPrograms = document.getElementById("dashboardPrograms");
+    const trackTotalPrograms = document.getElementById("trackTotalPrograms");
+    const trackOverallStatus = document.getElementById("trackOverallStatus");
+    const trackDeadlineCount = document.getElementById("trackDeadlineCount");
+    const trackNextStep = document.getElementById("trackNextStep");
+    const trackProgramsBody = document.getElementById("trackProgramsBody");
+    const deadlineCalendar = document.getElementById("deadlineCalendar");
+    const smartTaskList = document.getElementById("smartTaskList");
+    const weeklyProgressReport = document.getElementById("weeklyProgressReport");
+
+    const programRecommendations = [
+      {
+        name: "MIT Master of Business Analytics",
+        baseScore: 72,
+        region: "United States",
+        keywords: ["business analytics", "analytics", "data", "python", "finance", "consultant"],
+        explanation: "Very strong analytics and quantitative reputation; best suited if the profile shows high GPA, technical depth, and clear analytics impact."
+      },
+      {
+        name: "Carnegie Mellon MSIT",
+        baseScore: 74,
+        region: "United States",
+        keywords: ["mis", "technology", "product", "data", "information systems"],
+        explanation: "Excellent fit for MIS and technology management interests, but competitiveness is high and SOP must show technical depth."
+      },
+      {
+        name: "Columbia MS in Applied Analytics",
+        baseScore: 76,
+        region: "United States",
+        keywords: ["analytics", "consultant", "finance", "business", "communication"],
+        explanation: "Strong career alignment for analytics and consulting goals; the profile should emphasize quantitative evidence and leadership."
+      },
+      {
+        name: "NYU MS in Management of Technology",
+        baseScore: 86,
+        region: "United States",
+        keywords: ["mis", "management", "technology", "product", "finance", "information systems"],
+        explanation: "Strong alignment with MIS background, analytics career goal, and project-based experience."
+      },
+      {
+        name: "USC MS in Analytics",
+        baseScore: 84,
+        region: "United States",
+        keywords: ["analytics", "data", "python", "sql", "finance"],
+        explanation: "Good match for data analytics goals, especially if the CV highlights Python, SQL, and project impact."
+      },
+      {
+        name: "University of Maryland MSBA",
+        baseScore: 90,
+        region: "United States",
+        keywords: ["business analytics", "analytics", "data", "finance", "sql"],
+        explanation: "Good academic and career fit with manageable admission risk based on profile strength."
+      },
+      {
+        name: "Northeastern MS in Business Analytics",
+        baseScore: 88,
+        region: "United States",
+        keywords: ["business analytics", "analytics", "product", "finance", "co-op"],
+        explanation: "Co-op and practical analytics focus fit internship background and career direction."
+      },
+      {
+        name: "Arizona State MS in Business Analytics",
+        baseScore: 92,
+        region: "United States",
+        keywords: ["business analytics", "analytics", "data", "finance"],
+        explanation: "Lower admission risk and strong curriculum fit make it a useful safety option."
+      },
+      {
+        name: "Imperial College MSc Business Analytics",
+        baseScore: 78,
+        region: "United Kingdom",
+        keywords: ["business analytics", "analytics", "data", "finance", "consultant"],
+        explanation: "Strong UK analytics option with high quantitative expectations and strong business focus."
+      },
+      {
+        name: "UCL MSc Business Analytics",
+        baseScore: 80,
+        region: "United Kingdom",
+        keywords: ["business analytics", "analytics", "management", "finance"],
+        explanation: "Good fit for applicants combining business, analytics, and decision-making interests."
+      },
+      {
+        name: "University of Warwick MSc Business Analytics",
+        baseScore: 86,
+        region: "United Kingdom",
+        keywords: ["business analytics", "analytics", "finance", "strategy"],
+        explanation: "Balanced UK option for analytics and business strategy goals."
+      },
+      {
+        name: "University of Manchester MSc Business Analytics",
+        baseScore: 88,
+        region: "United Kingdom",
+        keywords: ["business analytics", "analytics", "data", "business"],
+        explanation: "Practical analytics curriculum and moderate risk make it a strong target choice."
+      },
+      {
+        name: "University of Toronto Master of Management Analytics",
+        baseScore: 78,
+        region: "Canada",
+        keywords: ["analytics", "management", "finance", "consultant", "data"],
+        explanation: "Strong Canadian analytics program, better fit with strong quantitative and business communication evidence."
+      },
+      {
+        name: "UBC Master of Business Analytics",
+        baseScore: 82,
+        region: "Canada",
+        keywords: ["business analytics", "analytics", "data", "product"],
+        explanation: "Good fit for data-driven business careers and applicants with project-based analytics experience."
+      },
+      {
+        name: "McGill MMA",
+        baseScore: 84,
+        region: "Canada",
+        keywords: ["management analytics", "analytics", "finance", "business"],
+        explanation: "Balanced option for analytics and management goals with reasonable profile alignment."
+      },
+      {
+        name: "HKU MSc Business Analytics",
+        baseScore: 86,
+        region: "Hong Kong",
+        keywords: ["business analytics", "analytics", "finance", "data"],
+        explanation: "Strong fit for applicants interested in analytics, finance, and Asian business markets."
+      },
+      {
+        name: "CUHK MSc Business Analytics",
+        baseScore: 88,
+        region: "Hong Kong",
+        keywords: ["business analytics", "analytics", "data", "finance"],
+        explanation: "Good Hong Kong target option with strong analytics and business curriculum alignment."
+      },
+      {
+        name: "HKUST MSc Information Systems Management",
+        baseScore: 82,
+        region: "Hong Kong",
+        keywords: ["mis", "information systems", "technology", "management", "product"],
+        explanation: "Strong fit for MIS applicants connecting technology systems with business management."
+      },
+      {
+        name: "NUS MSc Business Analytics",
+        baseScore: 76,
+        region: "Singapore",
+        keywords: ["business analytics", "analytics", "data", "python", "finance"],
+        explanation: "Highly competitive Singapore analytics option; strongest with excellent quantitative evidence."
+      },
+      {
+        name: "NUS MSc Information Systems",
+        baseScore: 82,
+        region: "Singapore",
+        keywords: ["mis", "information systems", "technology", "data", "product"],
+        explanation: "Good fit for MIS and technology-focused applicants targeting product or systems roles."
+      },
+      {
+        name: "SMU MITB Analytics",
+        baseScore: 86,
+        region: "Singapore",
+        keywords: ["analytics", "business", "data", "finance", "consultant"],
+        explanation: "Practical analytics and business technology focus fits applicants aiming for analytics consulting or business analyst roles."
+      }
+    ];
+    let selectedPaidPlan = "Premium";
+
+    function openWorkspaceTab(target) {
+      tabs.forEach((item) => item.classList.remove("active"));
+      panels.forEach((panel) => panel.classList.remove("active"));
+
+      document.querySelector(`[data-tab="${target}"]`).classList.add("active");
+      document.getElementById(`${target}-panel`).classList.add("active");
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        openWorkspaceTab(tab.dataset.tab);
+      });
+    });
+
+    tabLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        openWorkspaceTab(link.dataset.tabLink);
+      });
+    });
+
+    function selectPlan(card) {
+      planCards.forEach((item) => {
+        item.classList.remove("selected");
+        item.setAttribute("aria-pressed", "false");
+        const button = item.querySelector("button");
+        button.classList.remove("btn-primary");
+        button.classList.add("btn-outline");
+      });
+
+      card.classList.add("selected");
+      card.setAttribute("aria-pressed", "true");
+      const selectedButton = card.querySelector("button");
+      selectedButton.classList.remove("btn-outline");
+      selectedButton.classList.add("btn-primary");
+    }
+
+    function goToSignup() {
+      const signupSection = document.getElementById("signup");
+      signupSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      setTimeout(() => signupSection.querySelector("input").focus(), 450);
+    }
+
+    function goToPlanWorkspace(planName) {
+      currentPlanLabel.textContent = planName;
+      accountPlan.textContent = planName;
+      document.getElementById("workspace").scrollIntoView({ behavior: "smooth", block: "start" });
+      openWorkspaceTab(planName === "Free" ? "match" : "studio");
+    }
+
+    function openLoginModal() {
+      loginSubmit.textContent = "Log In";
+      loginModal.classList.add("active");
+      loginModal.setAttribute("aria-hidden", "false");
+      setTimeout(() => document.getElementById("loginEmail").focus(), 100);
+    }
+
+    function closeLoginModal() {
+      loginModal.classList.remove("active");
+      loginModal.setAttribute("aria-hidden", "true");
+      if (!document.body.classList.contains("logged-in")) {
+        loginButton.focus();
+      }
+    }
+
+    function openPaymentModal(planName) {
+      selectedPaidPlan = planName;
+      const amount = planName === "Pro" ? "$49 / month" : "$19 / month";
+      paymentTitle.textContent = `Upgrade to ${planName}`;
+      paymentSummary.textContent = `${planName} plan: ${amount}. Complete payment to unlock advanced AI features.`;
+      completePayment.textContent = `Pay ${amount}`;
+      paymentModal.classList.add("active");
+      paymentModal.setAttribute("aria-hidden", "false");
+      setTimeout(() => document.getElementById("cardName").focus(), 100);
+    }
+
+    function closePaymentModal() {
+      paymentModal.classList.remove("active");
+      paymentModal.setAttribute("aria-hidden", "true");
+    }
+
+    function openAccountModal() {
+      accountPlan.textContent = currentPlanLabel.textContent;
+      accountEmail.textContent = document.getElementById("loginEmail").value || signupEmail.value || "student@example.com";
+      accountModal.classList.add("active");
+      accountModal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeAccountModal() {
+      accountModal.classList.remove("active");
+      accountModal.setAttribute("aria-hidden", "true");
+    }
+
+    function enterPersonalWorkspace() {
+      document.body.classList.add("logged-in");
+      closeLoginModal();
+      document.getElementById("workspace").scrollIntoView({ behavior: "smooth", block: "start" });
+      openWorkspaceTab("match");
+    }
+
+    loginButton.addEventListener("click", openLoginModal);
+    signupButton.addEventListener("click", goToSignup);
+    myInfoButton.addEventListener("click", openAccountModal);
+    closeAccount.addEventListener("click", closeAccountModal);
+    logoutButton.addEventListener("click", () => {
+      document.body.classList.remove("logged-in");
+      document.getElementById("home").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    closeLogin.addEventListener("click", closeLoginModal);
+    closePayment.addEventListener("click", closePaymentModal);
+    loginModal.addEventListener("click", (event) => {
+      if (event.target === loginModal) {
+        closeLoginModal();
+      }
+    });
+    paymentModal.addEventListener("click", (event) => {
+      if (event.target === paymentModal) {
+        closePaymentModal();
+      }
+    });
+    accountModal.addEventListener("click", (event) => {
+      if (event.target === accountModal) {
+        closeAccountModal();
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && loginModal.classList.contains("active")) {
+        closeLoginModal();
+      }
+      if (event.key === "Escape" && paymentModal.classList.contains("active")) {
+        closePaymentModal();
+      }
+      if (event.key === "Escape" && accountModal.classList.contains("active")) {
+        closeAccountModal();
+      }
+    });
+    loginSubmit.addEventListener("click", () => {
+      loginSubmit.textContent = "Logged In";
+      setTimeout(enterPersonalWorkspace, 650);
+    });
+    completePayment.addEventListener("click", () => {
+      completePayment.textContent = "Payment Complete";
+      setTimeout(() => {
+        closePaymentModal();
+        goToPlanWorkspace(selectedPaidPlan);
+      }, 650);
+    });
+    createAccountButton.addEventListener("click", () => {
+      const email = signupEmail.value.trim();
+
+      if (!email) {
+        signupMessage.textContent = "Please enter your email first.";
+        signupMessage.classList.add("active");
+        signupEmail.focus();
+        return;
+      }
+
+      signupMessage.textContent = `Account created for ${email}. Please set a password to continue.`;
+      signupMessage.classList.add("active");
+      passwordSetup.classList.add("active");
+      createAccountButton.textContent = "Account Created";
+      setTimeout(() => newPassword.focus(), 100);
+    });
+
+    signupEmail.addEventListener("input", () => {
+      createAccountButton.textContent = "Create Free Account";
+      signupMessage.classList.remove("active");
+      passwordSetup.classList.remove("active");
+      newPassword.value = "";
+      confirmPassword.value = "";
+    });
+
+    setPasswordButton.addEventListener("click", () => {
+      if (!newPassword.value || !confirmPassword.value) {
+        signupMessage.textContent = "Please enter and confirm your password.";
+        signupMessage.classList.add("active");
+        newPassword.focus();
+        return;
+      }
+
+      if (newPassword.value !== confirmPassword.value) {
+        signupMessage.textContent = "Passwords do not match. Please try again.";
+        signupMessage.classList.add("active");
+        confirmPassword.focus();
+        return;
+      }
+
+      signupMessage.textContent = "Password set successfully. Redirecting to Log In...";
+      signupMessage.classList.add("active");
+      document.getElementById("loginEmail").value = signupEmail.value.trim();
+      setTimeout(openLoginModal, 650);
+    });
+
+    planCards.forEach((card) => {
+      card.addEventListener("click", (event) => {
+        selectPlan(card);
+
+        if (event.target.closest("[data-plan-select]")) {
+          const planName = card.querySelector("h3").textContent.trim();
+
+          if (!document.body.classList.contains("logged-in")) {
+            goToSignup();
+            return;
+          }
+
+          if (planName === "Free") {
+            goToPlanWorkspace("Free");
+            return;
+          }
+
+          openPaymentModal(planName);
+        }
+      });
+      card.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          selectPlan(card);
+        }
+      });
+    });
+
+    function getSelectedRegions() {
+      return Array.from(document.querySelectorAll('input[name="region"]:checked')).map((region) => region.value);
+    }
+
+    function updateSelectedRegionDisplay() {
+      const selectedRegions = getSelectedRegions();
+
+      if (!selectedRegions.length) {
+        selectedRegionList.innerHTML = '<span class="region-placeholder">Select regions</span>';
+        return;
+      }
+
+      selectedRegionList.innerHTML = selectedRegions
+        .map((region) => `<span class="selected-region-chip">${region}</span>`)
+        .join("");
+    }
+
+    function getStatusClass(category) {
+      if (category === "Safety") {
+        return "green";
+      }
+
+      if (category === "Reach") {
+        return "red";
+      }
+
+      return "yellow";
+    }
+
+    function getCategoryRank(category) {
+      const ranks = {
+        Reach: 1,
+        Target: 2,
+        Safety: 3
+      };
+
+      return ranks[category] || 4;
+    }
+
+    function getProgramCategory(score) {
+      if (score >= 90) {
+        return "Safety";
+      }
+
+      if (score >= 80) {
+        return "Target";
+      }
+
+      return "Reach";
+    }
+
+    function getProfileText() {
+      return [
+        document.getElementById("major").value,
+        document.getElementById("targetMajor").value,
+        document.getElementById("career").value,
+        document.getElementById("experience").value
+      ].join(" ").toLowerCase();
+    }
+
+    function calculateProgramScore(program) {
+      const selectedRegions = getSelectedRegions();
+      const profileText = getProfileText();
+      const gpaNumber = Number.parseFloat(document.getElementById("gpa").value) || 0;
+      const languageScoreNumber = Number.parseFloat(document.getElementById("languageScore").value) || 0;
+      const regionAdjustment = selectedRegions.includes(program.region) ? 4 : -10;
+      const keywordAdjustment = program.keywords.reduce((score, keyword) => {
+        return profileText.includes(keyword) ? score + 2 : score;
+      }, 0);
+      const gpaAdjustment = gpaNumber >= 3.7 ? 3 : gpaNumber >= 3.4 ? 1 : -3;
+      const languageAdjustment = languageScoreNumber >= 7 || languageScoreNumber >= 100 ? 2 : 0;
+
+      return Math.max(55, Math.min(98, program.baseScore + regionAdjustment + keywordAdjustment + gpaAdjustment + languageAdjustment));
+    }
+
+    function calculateReadinessScore() {
+      const gpaNumber = Number.parseFloat(document.getElementById("gpa").value) || 0;
+      const languageType = document.getElementById("languageType").value;
+      const languageScoreNumber = Number.parseFloat(document.getElementById("languageScore").value) || 0;
+      const selectedRegions = getSelectedRegions();
+      const profileText = getProfileText();
+      const hasExperience = document.getElementById("experience").value.trim().length > 35;
+      const hasClearGoal = document.getElementById("career").value.trim().length > 20;
+      const keywordHits = ["analytics", "data", "finance", "product", "consultant", "sql", "python", "mis"].filter((keyword) => profileText.includes(keyword)).length;
+      const gpaScore = gpaNumber >= 3.8 ? 22 : gpaNumber >= 3.5 ? 18 : gpaNumber >= 3.2 ? 13 : 8;
+      const languageScore = languageType === "Not Taken Yet" ? 4 : languageScoreNumber >= 7 || languageScoreNumber >= 100 ? 18 : languageScoreNumber >= 6.5 || languageScoreNumber >= 90 ? 14 : 9;
+      const regionScore = Math.min(selectedRegions.length * 3, 9);
+      const experienceScore = hasExperience ? 18 : 10;
+      const goalScore = hasClearGoal ? 13 : 7;
+      const keywordScore = Math.min(keywordHits * 3, 12);
+
+      return Math.max(45, Math.min(96, 20 + gpaScore + languageScore + regionScore + experienceScore + goalScore + keywordScore - 14));
+    }
+
+    function getRankedPrograms() {
+      const selectedRegions = getSelectedRegions();
+      const candidatePrograms = selectedRegions.length
+        ? programRecommendations.filter((program) => selectedRegions.includes(program.region))
+        : programRecommendations;
+
+      const rankedPrograms = candidatePrograms
+        .map((program) => ({
+          ...program,
+          score: calculateProgramScore(program)
+        }))
+        .map((program) => ({
+          ...program,
+          category: getProgramCategory(program.score)
+        }))
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 8)
+        .sort((a, b) => getCategoryRank(a.category) - getCategoryRank(b.category) || b.score - a.score);
+
+      return { rankedPrograms, candidatePrograms };
+    }
+
+    function getProgramNextStep(program) {
+      if (program.category === "Reach") {
+        return "Strengthen SOP positioning and add stronger quantitative evidence before submission.";
+      }
+
+      if (program.category === "Target") {
+        return "Customize SOP fit paragraph and align CV keywords with program requirements.";
+      }
+
+      return "Complete requirement checklist and prepare final application review.";
+    }
+
+    function getDeadlineStatus(program, index) {
+      if (program.category === "Reach" || index === 0) {
+        return { label: "Urgent", className: "red", risk: "High" };
+      }
+
+      if (program.category === "Target") {
+        return { label: "Soon", className: "yellow", risk: "Medium" };
+      }
+
+      return { label: "Planned", className: "green", risk: "Low" };
+    }
+
+    function buildTrackPrograms(rankedPrograms) {
+      const deadlineDates = [
+        { month: "DEC", day: "20", text: "Dec 20" },
+        { month: "JAN", day: "10", text: "Jan 10" },
+        { month: "JAN", day: "15", text: "Jan 15" },
+        { month: "JAN", day: "20", text: "Jan 20" },
+        { month: "FEB", day: "01", text: "Feb 1" },
+        { month: "FEB", day: "15", text: "Feb 15" },
+        { month: "MAR", day: "01", text: "Mar 1" },
+        { month: "MAR", day: "15", text: "Mar 15" }
+      ];
+      const statuses = {
+        Reach: "Profile Strengthening",
+        Target: "Drafting Materials",
+        Safety: "Requirements Checked"
+      };
+
+      return rankedPrograms.map((program, index) => ({
+        ...program,
+        deadline: deadlineDates[index] || deadlineDates[deadlineDates.length - 1],
+        applicationStatus: statuses[program.category],
+        ...getDeadlineStatus(program, index),
+        nextStep: getProgramNextStep(program)
+      }));
+    }
+
+    function renderApplicantDashboard(rankedPrograms) {
+      const readinessScore = calculateReadinessScore();
+      dashboardReadiness.textContent = `${readinessScore} / 100`;
+      dashboardPrograms.textContent = `${rankedPrograms.length} tracked`;
+    }
+
+    function renderTrackDashboard(rankedPrograms) {
+      const trackPrograms = buildTrackPrograms(rankedPrograms);
+      const urgentCount = trackPrograms.filter((program) => program.className !== "green").length;
+      const firstPriority = trackPrograms[0];
+
+      trackTotalPrograms.textContent = String(trackPrograms.length);
+      trackDeadlineCount.textContent = String(Math.min(5, trackPrograms.length));
+      trackOverallStatus.textContent = urgentCount >= 4 ? "Needs Attention" : "On Track";
+      trackOverallStatus.className = `status ${urgentCount >= 4 ? "yellow" : "green"}`;
+      trackNextStep.textContent = firstPriority ? `${firstPriority.name}: ${firstPriority.nextStep}` : "Generate a profile assessment to create next steps.";
+
+      trackProgramsBody.innerHTML = trackPrograms
+        .map((program) => `
+          <tr>
+            <td>${program.name}</td>
+            <td>${program.applicationStatus}</td>
+            <td>${program.deadline.text}</td>
+            <td><span class="status ${program.className}">${program.risk}</span></td>
+            <td>${program.nextStep}</td>
+          </tr>
+        `)
+        .join("");
+
+      deadlineCalendar.innerHTML = trackPrograms.slice(0, 3)
+        .map((program) => `
+          <div class="deadline">
+            <div class="date-box"><small>${program.deadline.month}</small>${program.deadline.day}</div>
+            <div>
+              <strong>${program.name} Deadline</strong>
+              <p>AI reminder: ${program.nextStep}</p>
+            </div>
+            <span class="status ${program.className}">${program.label}</span>
+          </div>
+        `)
+        .join("");
+
+      smartTaskList.innerHTML = `
+        <div class="kanban-col">
+          <strong>High Priority</strong>
+          ${trackPrograms.slice(0, 2).map((program) => `<div class="task">${program.name}: ${program.nextStep}</div>`).join("")}
+        </div>
+        <div class="kanban-col">
+          <strong>This Week</strong>
+          ${trackPrograms.slice(2, 4).map((program) => `<div class="task">Review ${program.name} requirements and deadline.</div>`).join("")}
+        </div>
+        <div class="kanban-col">
+          <strong>Later</strong>
+          ${trackPrograms.slice(4, 6).map((program) => `<div class="task">Prepare final checklist for ${program.name}.</div>`).join("")}
+        </div>
+      `;
+
+      weeklyProgressReport.textContent = `This week, AI is tracking ${trackPrograms.length} programs from your latest profile. Main risk: ${urgentCount} program(s) need attention before upcoming deadlines. Focus first on ${firstPriority?.name || "your highest-fit program"}.`;
+    }
+
+    function renderRecommendedPrograms() {
+      const { rankedPrograms, candidatePrograms } = getRankedPrograms();
+
+      recommendedProgramsBody.innerHTML = rankedPrograms
+        .map((program) => `
+          <tr>
+            <td>${program.name}</td>
+            <td>${program.score}</td>
+            <td><span class="status ${getStatusClass(program.category)}">${program.category}</span></td>
+            <td>${program.explanation}</td>
+          </tr>
+        `)
+        .join("");
+
+      const categoryCounts = rankedPrograms.reduce((counts, program) => {
+        counts[program.category] = (counts[program.category] || 0) + 1;
+        return counts;
+      }, {});
+
+      schoolListInsight.textContent = `AI selected the best 8 programs from ${candidatePrograms.length} region-matched candidates, then grouped them as reach, target, and safety. Current list has ${categoryCounts.Reach || 0} reach, ${categoryCounts.Target || 0} target, and ${categoryCounts.Safety || 0} safety programs based on your latest profile.`;
+      renderApplicantDashboard(rankedPrograms);
+      renderTrackDashboard(rankedPrograms);
+    }
+
+    function saveApplicantProfile() {
+      const profile = profileFields.reduce((data, fieldId) => {
+        data[fieldId] = document.getElementById(fieldId).value;
+        return data;
+      }, {});
+
+      profile.regions = getSelectedRegions();
+      localStorage.setItem("applyMateProfile", JSON.stringify(profile));
+      profileSaveStatus.textContent = "Profile saved";
+      renderRecommendedPrograms();
+      setTimeout(() => {
+        profileSaveStatus.textContent = "";
+      }, 1800);
+    }
+
+    function restoreApplicantProfile() {
+      const savedProfile = localStorage.getItem("applyMateProfile");
+
+      if (!savedProfile) {
+        return;
+      }
+
+      const profile = JSON.parse(savedProfile);
+      profileFields.forEach((fieldId) => {
+        if (profile[fieldId]) {
+          document.getElementById(fieldId).value = profile[fieldId];
+        }
+      });
+
+      document.querySelectorAll('input[name="region"]').forEach((region) => {
+        region.checked = profile.regions?.includes(region.value) || false;
+      });
+      updateSelectedRegionDisplay();
+    }
+
+    document.getElementById("saveProfile").addEventListener("click", saveApplicantProfile);
+    profileFields.forEach((fieldId) => {
+      document.getElementById(fieldId).addEventListener("change", renderRecommendedPrograms);
+    });
+    regionToggle.addEventListener("click", () => {
+      const isOpen = regionOptions.classList.toggle("open");
+      regionToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+    document.querySelectorAll('input[name="region"]').forEach((region) => {
+      region.addEventListener("change", () => {
+        updateSelectedRegionDisplay();
+        renderRecommendedPrograms();
+      });
+    });
+    document.addEventListener("click", (event) => {
+      if (!regionOptions.contains(event.target)) {
+        regionOptions.classList.remove("open");
+        regionToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+    restoreApplicantProfile();
+    updateSelectedRegionDisplay();
+    renderRecommendedPrograms();
+
+    document.getElementById("generateMatch").addEventListener("click", () => {
+      const gpa = document.getElementById("gpa").value;
+      const major = document.getElementById("major").value;
+      const languageType = document.getElementById("languageType").value;
+      const languageScore = document.getElementById("languageScore").value;
+      const targetMajor = document.getElementById("targetMajor").value;
+      const career = document.getElementById("career").value;
+      const selectedRegions = getSelectedRegions().join(", ") || "No region selected";
+      const readinessScore = calculateReadinessScore();
+
+      document.getElementById("matchOutput").innerHTML = `
+        <div class="pill-row">
+          <span class="pill">Readiness Score: ${readinessScore}</span>
+          <span class="pill">Profile: ${major}</span>
+          <span class="pill">Language: ${languageType} ${languageScore}</span>
+          <span class="pill">Target: ${targetMajor}</span>
+          <span class="pill">Regions: ${selectedRegions}</span>
+        </div>
+        <p><strong>AI Summary:</strong> With a GPA of ${gpa}, ${languageType} score of ${languageScore}, relevant academic background, and the career goal of "${career}", this applicant is well positioned for analytics-oriented MIS and business analytics programs in ${selectedRegions}. The main improvement area is to make the SOP more specific to each program's curriculum and career outcomes.</p>
+      `;
+      renderRecommendedPrograms();
+    });
+
+    document.getElementById("generateStudio").addEventListener("click", () => {
+      document.getElementById("studioOutput").innerHTML = `
+        <p><strong>Personal Positioning:</strong> A data-driven MIS applicant who can translate technical analysis into business decisions.</p>
+        <p><strong>Core Theme:</strong> Using analytics to understand users, improve products, and support strategic decisions.</p>
+        <p><strong>SOP Outline:</strong> Opening motivation -> academic foundation -> project evidence -> internship impact -> why this program -> future career plan.</p>
+        <p><strong>Revision Priority:</strong> Add measurable outcomes, reduce vague interest statements, and connect your experience to specific program resources.</p>
+      `;
+    });
+  </script>
+</body>
+</html>
